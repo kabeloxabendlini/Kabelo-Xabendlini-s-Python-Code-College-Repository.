@@ -1,0 +1,16 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}\\alien_env\\Scripts\\python.exe",
+    "python.analysis.exclude": [
+        "**/alien_env/**",
+        "**/.venv/**",
+        "**/venv/**",
+        "**/build/**",
+        "**/__pycache__/**",
+        "**/.git/**",
+        "**/pcc_3e-main/**"
+    ],
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
+    }
+}
