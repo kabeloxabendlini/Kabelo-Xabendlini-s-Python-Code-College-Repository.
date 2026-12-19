@@ -26,17 +26,19 @@ A neon-styled arcade space shooter built with **Python** and **Pygame**, compile
 | **Quit to Title / Exit** | Q (then Y or Esc) | — |
 
 ### Run Locally
-bash
+
+```bash
 python -m venv alien_env
 alien_env\Scripts\activate
 pip install pygame
 cd alien_invasion
 python main.py
-n
+```
+
 ---
 
 ## Repository Structure
-* **alien_invasion/** — Full Pygame arcade shooter source code, sprites, and synthesized .wav sound effects.
-* **data_science/** — Data analysis, visualization, and Python data science exercises.
-* **web_apps/** — Django web applications (including learning_logs).
-* **pcc_3e-main/ & Python_Work/** — *Python Crash Course* exercises, syntax drills, and practice modules.
+* **`alien_invasion/`** — Full Pygame arcade shooter source code, sprites, and synthesized `.wav` sound effects.
+* **`data_science/`** — Data analysis, visualization, and Python data science exercises.
+* **`web_apps/`** — Django web applications (including `learning_logs`).
+* **`pcc_3e-main/` & `Python_Work/`** — *Python Crash Course* exercises, syntax drills, and practice modules.
