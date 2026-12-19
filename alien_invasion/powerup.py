@@ -1,4 +1,4 @@
-﻿import math
+import math
 import random
 import pygame
 from pygame.sprite import Sprite

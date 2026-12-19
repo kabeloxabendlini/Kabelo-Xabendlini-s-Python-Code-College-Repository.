@@ -10,7 +10,7 @@ class Alien(Sprite):
 
         self.image = pygame.image.load("images/alien.bmp")
         self.image = self.image.convert()
-        self.image.set_colorkey((230, 230, 230))  # ✅ correct background color
+        self.image.set_colorkey((230, 230, 230))  # Ã¢Å“â€¦ correct background color
 
         self.rect = self.image.get_rect()
         self.rect.x = self.rect.width

@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 import pygame.font
 
 class Scoreboard:

@@ -15,7 +15,7 @@ class Ship(Sprite):
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
-        self.panel_height = 65  # ✅ panel + extra breathing room
+        self.panel_height = 65  # Ã¢Å“â€¦ panel + extra breathing room
 
         self.rect.centerx = self.screen_rect.centerx
         self.rect.bottom = self.screen_rect.bottom - self.panel_height

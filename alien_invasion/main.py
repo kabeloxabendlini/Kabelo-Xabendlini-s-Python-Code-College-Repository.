@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import pygame
 from pygame.sprite import Group
 

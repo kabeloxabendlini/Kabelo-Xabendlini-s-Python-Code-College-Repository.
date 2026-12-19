@@ -1,12 +1,19 @@
-﻿import array
+import array
 import math
+import random
 import pygame
 
 class SoundManager:
-    """Generates retro 8-bit sound effects in memory (no external audio files)."""
+    """Generates retro 8-bit sound effects safely on both desktop and Pygbag web."""
 
     def __init__(self):
         self.enabled = False
+        self._initialized = False
+
+    def _ensure_init(self):
+        if self._initialized:
+            return
+        self._initialized = True
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init(frequency=22050, size=-16, channels=1, buffer=512)
@@ -36,7 +43,6 @@ class SoundManager:
         return pygame.mixer.Sound(buffer=buf.tobytes())
 
     def _make_noise(self, duration, volume=0.25):
-        import random
         rate = 22050
         n_samples = int(rate * duration)
         buf = array.array("h")
@@ -50,6 +56,7 @@ class SoundManager:
         return pygame.mixer.Sound(buffer=buf.tobytes())
 
     def play(self, name):
+        self._ensure_init()
         if self.enabled and hasattr(self, name):
             try:
                 getattr(self, name).play()
