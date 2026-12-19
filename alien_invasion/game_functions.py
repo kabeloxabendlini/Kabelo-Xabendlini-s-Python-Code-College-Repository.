@@ -64,17 +64,7 @@ def draw_explosions(screen, stats):
             progress = 1 - (timer / 12)
             radius = int(5 + 40 * progress)
             alpha = int(255 * (timer / 12))
-            ring1 = pygame.Surface((radius * 2 + 4, radius * 2 + 4), pygame.SRCALPHA)
-            pygame.draw.circle(ring1, (255, 140, 0, alpha), (radius + 2, radius + 2), radius, 3)
-            screen.blit(ring1, (cx - radius - 2, cy - radius - 2))
-            inner_r = max(1, radius - 10)
-            ring2 = pygame.Surface((inner_r * 2 + 4, inner_r * 2 + 4), pygame.SRCALPHA)
-            pygame.draw.circle(ring2, (255, 255, 0, alpha), (inner_r + 2, inner_r + 2), inner_r, 2)
-            screen.blit(ring2, (cx - inner_r - 2, cy - inner_r - 2))
-            core_r = max(1, radius - 20)
-            core = pygame.Surface((core_r * 2, core_r * 2), pygame.SRCALPHA)
-            pygame.draw.circle(core, (255, 255, 255, min(255, alpha + 80)), (core_r, core_r), core_r)
-            screen.blit(core, (cx - core_r, cy - core_r))
+            pygame.draw.circle(screen, (255, 140, 0), (cx, cy), radius, 3); pygame.draw.circle(screen, (255, 255, 0), (cx, cy), max(1, radius - 10), 2)
             still_exploding.append((cx, cy, timer - 1))
     stats.flash_aliens = still_exploding
 def draw_level_up_banner(screen, ai_settings, stats):
@@ -294,9 +284,7 @@ def update_screen(ai_settings, screen, stats, sb, ship, aliens, bullets, alien_b
 
     cx, cy = ai_settings.screen_width // 2, ai_settings.screen_height // 2
     if not stats.game_active:
-        overlay = pygame.Surface((ai_settings.screen_width, ai_settings.screen_height), pygame.SRCALPHA)
-        overlay.fill((0, 0, 20, 190))
-        screen.blit(overlay, (0, 0))
+        pygame.draw.rect(screen, (5, 8, 25), (cx - 260, cy - 210, 520, 420), border_radius=16); pygame.draw.rect(screen, (0, 200, 255), (cx - 260, cy - 210, 520, 420), 2, border_radius=16)
         if stats.show_game_over:
             draw_game_over(screen, ai_settings, stats)
             play_button.set_center_y(cy + 145)

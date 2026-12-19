@@ -20,9 +20,9 @@ class Settings:
         self.initialize_dynamic_settings()
 
     def initialize_dynamic_settings(self):
-        self.ship_speed_factor = 3.0
-        self.bullet_speed_factor = 4
-        self.alien_speed_factor = 0.3
+        self.ship_speed_factor = 5.0
+        self.bullet_speed_factor = 7.0
+        self.alien_speed_factor = 0.6
         self.alien_points = 50
         self.fleet_direction = 1
 
